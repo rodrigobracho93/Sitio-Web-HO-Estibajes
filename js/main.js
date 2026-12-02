@@ -127,43 +127,100 @@ document.addEventListener('DOMContentLoaded', function() {
   // --- CONTACT FORM ---
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    // Generate captcha
-    var n1 = Math.floor(Math.random() * 9) + 1;
-    var n2 = Math.floor(Math.random() * 9) + 1;
-    var captchaQ = document.getElementById('captchaQuestion');
-    if (captchaQ) captchaQ.textContent = n1 + ' + ' + n2 + ' =';
-    var totalRes = n1 + n2;
+    const successBox = document.getElementById('alertSuccess');
+    const errorBox = document.getElementById('alertError');
+    const errorText = document.getElementById('alertErrorText');
+    const submitBtn = document.getElementById('submitBtn');
+    const startedAt = document.getElementById('formStartedAt');
 
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var successBox = document.getElementById('alertSuccess');
-      var errorBox = document.getElementById('alertError');
-      var userAns = parseInt(document.getElementById('txtCaptcha').value, 10);
+    function setStartedAt() {
+      if (startedAt) startedAt.value = Date.now().toString();
+    }
+
+    function showError(message) {
+      if (errorText) errorText.textContent = message;
+      if (errorBox) {
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function hideAlerts() {
       if (successBox) successBox.style.display = 'none';
       if (errorBox) errorBox.style.display = 'none';
-      if (userAns !== totalRes) {
-        if (errorBox) {
-          errorBox.style.display = 'block';
-          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    setStartedAt();
+
+    contactForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAlerts();
+
+      const turnstileInput = contactForm.querySelector('[name="cf-turnstile-response"]');
+      const turnstileToken = turnstileInput ? turnstileInput.value : '';
+
+      if (!turnstileToken) {
+        showError('Completá la verificación de seguridad e intentá de nuevo.');
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('txtName').value.trim(),
+        email: document.getElementById('txtEmail').value.trim(),
+        phone: document.getElementById('txtPhone').value.trim(),
+        subject: document.getElementById('txtSubject').value.trim(),
+        message: document.getElementById('txtMessage').value.trim(),
+        company: document.getElementById('company').value,
+        privacy: document.getElementById('privacy').checked,
+        formStartedAt: Number(startedAt ? startedAt.value : 0),
+        turnstileToken: turnstileToken
+      };
+
+      const originalText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando…';
+      }
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(function() { return {}; });
+
+        if (!response.ok || !result.ok) {
+          const messages = {
+            name: 'Revisá el nombre ingresado.',
+            email: 'Revisá el correo electrónico.',
+            phone: 'Revisá el teléfono.',
+            subject: 'Revisá el asunto.',
+            message: 'El mensaje debe tener al menos 10 caracteres.',
+            privacy: 'Tenés que aceptar la política de privacidad.',
+            captcha: 'Completá la verificación de seguridad.',
+            'too-fast': 'Esperá un momento e intentá de nuevo.',
+            config: 'El formulario no está disponible en este momento. Escribinos por WhatsApp al +595 985 730222.',
+            send: 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.'
+          };
+          throw new Error(messages[result.error] || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
         }
-        document.getElementById('txtCaptcha').focus();
-        // Regenerate captcha
-        n1 = Math.floor(Math.random() * 9) + 1;
-        n2 = Math.floor(Math.random() * 9) + 1;
-        totalRes = n1 + n2;
-        if (captchaQ) captchaQ.textContent = n1 + ' + ' + n2 + ' =';
-        document.getElementById('txtCaptcha').value = '';
-      } else {
+
         if (successBox) {
           successBox.style.display = 'block';
           successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         contactForm.reset();
-        // Reset captcha
-        n1 = Math.floor(Math.random() * 9) + 1;
-        n2 = Math.floor(Math.random() * 9) + 1;
-        totalRes = n1 + n2;
-        if (captchaQ) captchaQ.textContent = n1 + ' + ' + n2 + ' =';
+        setStartedAt();
+        if (window.turnstile) window.turnstile.reset();
+      } catch (error) {
+        showError(error.message || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
+        if (window.turnstile) window.turnstile.reset();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
       }
     });
   }

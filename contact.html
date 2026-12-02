@@ -29,6 +29,7 @@
   <meta name="twitter:image" content="https://hoestibajes.com/img/og-image.jpg">
   <link rel="apple-touch-icon" href="img/logoHO(160x160).png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"HO Estibajes y Marítimos S.R.L.","url":"https://hoestibajes.com","logo":"https://hoestibajes.com/img/logo-ho.png","image":"https://hoestibajes.com/img/og-image.jpg","description":"Empresa especializada en estibaje marítimo, estibaje de camiones y logística industrial en San Antonio, Paraguay.","telephone":"+595985730222","email":"ho.estibajes@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Av. San Jorge casi Caranday","addressLocality":"San Antonio","addressCountry":"PY"},"geo":{"@type":"GeoCoordinates","latitude":-25.4262518,"longitude":-57.5528199},"sameAs":["https://www.facebook.com/ho.estibajes/"],"areaServed":{"@type":"Country","name":"Paraguay"}}</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -82,50 +83,57 @@
           </div>
           <p>Complete el siguiente formulario para solicitar cotizaciones, presupuestos o soporte de operaciones en puertos y terminales terrestres.</p>
 
-          <div id="alertSuccess" class="alert-box alert-success" role="status" aria-live="polite" aria-atomic="true"><strong>¡Envío exitoso!</strong> Su mensaje ha sido procesado correctamente. Le responderemos a la brevedad.</div>
-          <div id="alertError" class="alert-box alert-error" role="alert" aria-live="assertive" aria-atomic="true"><strong>Error de validación:</strong> Resuelva correctamente el sistema de verificación de seguridad.</div>
+          <div id="alertSuccess" class="alert-box alert-success" role="status" aria-live="polite" aria-atomic="true"><strong>¡Mensaje enviado!</strong> Gracias por contactarnos. Le responderemos a la brevedad.</div>
+          <div id="alertError" class="alert-box alert-error" role="alert" aria-live="assertive" aria-atomic="true"><strong>No se pudo enviar:</strong> <span id="alertErrorText">Revisá los datos e intentá de nuevo.</span></div>
 
-          <form id="contactForm" novalidate>
+          <form id="contactForm">
+            <div class="hp-field" aria-hidden="true">
+              <label for="company">Empresa</label>
+              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="formStartedAt" name="formStartedAt" value="">
+
             <div class="form-row">
               <div class="form-group">
                 <label for="txtName">Nombre Completo *</label>
-                <input type="text" id="txtName" class="form-control" autocomplete="name" placeholder="Ej. Juan Pérez" required>
+                <input type="text" id="txtName" name="name" class="form-control" autocomplete="name" placeholder="Ej. Juan Pérez" minlength="2" maxlength="100" required>
               </div>
               <div class="form-group">
                 <label for="txtEmail">Correo Electrónico *</label>
-                <input type="email" id="txtEmail" class="form-control" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" required>
+                <input type="email" id="txtEmail" name="email" class="form-control" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" maxlength="200" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="txtPhone">Teléfono / WhatsApp *</label>
-                <input type="tel" id="txtPhone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="Ej. +595 985 123 456" required>
+                <input type="tel" id="txtPhone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="Ej. +595 985 123 456" minlength="5" maxlength="40" required>
               </div>
               <div class="form-group">
                 <label for="txtSubject">Asunto o Interés *</label>
-                <input type="text" id="txtSubject" class="form-control" autocomplete="off" placeholder="Ej. Presupuesto Estibaje" required>
+                <input type="text" id="txtSubject" name="subject" class="form-control" autocomplete="off" placeholder="Ej. Presupuesto Estibaje" minlength="3" maxlength="150" required>
               </div>
             </div>
 
             <div class="form-group">
               <label for="txtMessage">Mensaje / Requerimientos específicos *</label>
-              <textarea id="txtMessage" class="form-control" placeholder="Escriba aquí los detalles de la carga, volumen u operaciones solicitadas..." required></textarea>
+              <textarea id="txtMessage" name="message" class="form-control" placeholder="Escriba aquí los detalles de la carga, volumen u operaciones solicitadas..." minlength="10" maxlength="5000" required></textarea>
             </div>
 
-            <div class="form-row" style="align-items: flex-end;">
-              <div class="form-group" style="margin-bottom:0">
-                <label for="txtCaptcha">Control Anti-Spam *</label>
-                <div class="captcha-wrapper">
-                  <div id="captchaQuestion" class="captcha-box">4 + 3 =</div>
-                  <input type="text" id="txtCaptcha" class="form-control" placeholder="Respuesta" required>
-                </div>
-              </div>
-              <div class="form-group" style="margin-bottom:0">
-                <button type="submit" class="btn-primary" style="width:100%; padding:0.55rem">Enviar Consulta</button>
-              </div>
+            <div class="form-group">
+              <label>Verificación de seguridad *</label>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGdC-jff9k1D90Ja" data-theme="light" data-language="es"></div>
             </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="privacy" name="privacy" required>
+              <label for="privacy">Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y el tratamiento de mis datos para responder esta consulta. *</label>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn" style="width:100%; padding:0.75rem">Enviar Consulta</button>
           </form>
+
+          <p class="form-fallback">¿Problemas con el formulario? Escribinos a <a href="mailto:ho.estibajes@gmail.com">ho.estibajes@gmail.com</a> o por <a href="https://wa.me/595985730222" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
         </div>
       </div>
 
@@ -202,7 +210,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 HO Estibajes y Marítimos S.R.L. Todos los derechos reservados.</p>
+    <p>&copy; 2026 HO Estibajes y Marítimos S.R.L. Todos los derechos reservados. · <a href="/privacidad" style="color:inherit;text-decoration:underline">Política de Privacidad</a></p>
     <p>San Antonio, Paraguay</p>
   </div>
 </footer>

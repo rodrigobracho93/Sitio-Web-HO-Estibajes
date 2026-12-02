@@ -338,11 +338,17 @@ details.accordion-item[open] summary.accordion-head svg{transform:rotate(90deg);
 .form-control{width:100%;font-family:var(--font-body);font-size:0.88rem;padding:0.6rem 0.85rem;color:var(--gray-800);background:var(--off-white);border:1px solid var(--gray-100);border-radius:var(--radius);outline:none;transition:var(--transition)}
 .form-control:focus{border-color:var(--steel);background:var(--white);box-shadow:0 0 0 3px rgba(46,109,164,0.1)}
 textarea.form-control{resize:vertical;min-height:85px}
-.captcha-wrapper{display:grid;grid-template-columns:75px 1fr;gap:0.5rem;align-items:center}
-.captcha-box{background:linear-gradient(135deg,var(--navy-light),var(--navy));color:var(--white);font-family:var(--font-display);font-size:1.1rem;font-weight:700;padding:0.5rem;border-radius:var(--radius);text-align:center;user-select:none}
 .alert-box{padding:0.6rem 0.8rem;border-radius:var(--radius);font-size:0.85rem;margin-bottom:0.75rem;display:none;animation:fadeUp 0.3s ease}
 .alert-success{background:#E6F4EA;color:#137333;border:1px solid #CEEAD6}
 .alert-error{background:#FCE8E6;color:#C5221F;border:1px solid #FAD2CF}
+.hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.cf-turnstile{margin:0.25rem 0 0.5rem}
+.checkbox-group{display:flex;align-items:flex-start;gap:0.65rem;margin:0.25rem 0 1rem}
+.checkbox-group input[type="checkbox"]{width:auto;margin:0.2rem 0 0;flex:0 0 auto;accent-color:var(--steel)}
+.checkbox-group label{font-size:0.82rem;line-height:1.5;color:var(--gray-500);font-weight:400;margin:0;text-transform:none;letter-spacing:0}
+.checkbox-group a{color:var(--steel);text-decoration:underline}
+.form-fallback{font-size:0.82rem;color:var(--gray-500);margin-top:0.9rem;line-height:1.5}
+.form-fallback a{color:var(--steel);text-decoration:underline}
 .contact-info-panel{display:flex;flex-direction:column;gap:1rem}
 .contact-info-card{background:var(--off-white);border-radius:var(--radius-lg);padding:1.5rem;border:1px solid var(--gray-100)}
 .contact-info-card h3{font-family:var(--font-display);font-size:1.3rem;color:var(--navy);margin-bottom:0.75rem}
