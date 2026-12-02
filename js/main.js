@@ -20,11 +20,16 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // --- ACTIVE NAV LINK (mobile) ---
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // --- ACTIVE NAV LINK (desktop + mobile) ---
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const currentFile = currentPath === '/' ? '/' : currentPath.split('/').pop();
   document.querySelectorAll('.nav-links a, .nav-mobile a').forEach(function(link) {
-    if (link.getAttribute('href') === currentPath) {
+    const href = (link.getAttribute('href') || '')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
+    if (href === currentPath || (href !== '/' && currentFile !== '/' && href.split('/').pop() === currentFile)) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 

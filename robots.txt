@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /readme.txt
+Disallow: /package-lock.json
+
+Sitemap: https://hoestibajes.com/sitemap.xml
