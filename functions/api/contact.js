@@ -207,54 +207,22 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: "captcha" }, 400);
   }
 
-  const resendKey = env.RESEND_API_KEY;
-  if (!resendKey) {
-    console.error("Missing RESEND_API_KEY");
-    return json({ ok: false, error: "config" }, 503);
-  }
-
-  const resendUrl = env.RESEND_API_URL || "https://api.resend.com/emails";
   const to = String(env.CONTACT_TO || "ho.estibajes@gmail.com")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
-  const from = env.CONTACT_FROM || "HO Estibajes <onboarding@resend.dev>";
   const submittedAt = new Date().toLocaleString("es-PY", { timeZone: "America/Asuncion" });
   const userAgent = request.headers.get("User-Agent") || "";
-
   const payload = { name, email, phone, subject, message, ip, userAgent, submittedAt };
 
-  let resendRes;
-  try {
-    resendRes = await fetch(resendUrl, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to,
-        reply_to: email,
-        subject: `Nuevo contacto web: ${subject}`,
-        html: businessEmail(payload),
-        text: businessText(payload),
-      }),
-    });
-  } catch (error) {
-    console.error("Resend request failed", error);
-    return json({ ok: false, error: "send" }, 502);
-  }
+  const resendKey = env.RESEND_API_KEY;
+  if (resendKey) {
+    const resendUrl = env.RESEND_API_URL || "https://api.resend.com/emails";
+    const from = env.CONTACT_FROM || "HO Estibajes <onboarding@resend.dev>";
 
-  if (!resendRes.ok) {
-    const detail = await resendRes.text().catch(() => "");
-    console.error("Resend error", resendRes.status, detail.slice(0, 500));
-    return json({ ok: false, error: "send" }, 502);
-  }
-
-  if (env.SEND_AUTOREPLY === "true") {
+    let resendRes;
     try {
-      const autoRes = await fetch(resendUrl, {
+      resendRes = await fetch(resendUrl, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${resendKey}`,
@@ -262,20 +230,85 @@ export async function onRequestPost(context) {
         },
         body: JSON.stringify({
           from,
-          to: [email],
-          reply_to: env.CONTACT_REPLY_TO || "ho.estibajes@gmail.com",
-          subject: "Recibimos tu consulta - HO Estibajes y Marítimos",
-          html: autoReplyHtml({ name, subject, message }),
+          to,
+          reply_to: email,
+          subject: `Nuevo contacto web: ${subject}`,
+          html: businessEmail(payload),
+          text: businessText(payload),
         }),
       });
-      if (!autoRes.ok) {
-        const detail = await autoRes.text().catch(() => "");
-        console.error("Resend autoresponse error", autoRes.status, detail.slice(0, 300));
-      }
     } catch (error) {
-      console.error("Resend autoresponse request failed", error);
+      console.error("Resend request failed", error);
+      return json({ ok: false, error: "send" }, 502);
+    }
+
+    if (!resendRes.ok) {
+      const detail = await resendRes.text().catch(() => "");
+      console.error("Resend error", resendRes.status, detail.slice(0, 500));
+      return json({ ok: false, error: "send" }, 502);
+    }
+
+    if (env.SEND_AUTOREPLY === "true") {
+      try {
+        const autoRes = await fetch(resendUrl, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from,
+            to: [email],
+            reply_to: env.CONTACT_REPLY_TO || "ho.estibajes@gmail.com",
+            subject: "Recibimos tu consulta - HO Estibajes y Marítimos",
+            html: autoReplyHtml({ name, subject, message }),
+          }),
+        });
+        if (!autoRes.ok) {
+          const detail = await autoRes.text().catch(() => "");
+          console.error("Resend autoresponse error", autoRes.status, detail.slice(0, 300));
+        }
+      } catch (error) {
+        console.error("Resend autoresponse request failed", error);
+      }
+    }
+
+    return json({ ok: true });
+  }
+
+  if (env.FORMSUBMIT_ENABLED === "true" && to[0]) {
+    const formSubmitUrl = env.FORMSUBMIT_ENDPOINT || `https://formsubmit.co/${to[0]}`;
+    const formBody = new URLSearchParams();
+    formBody.set("_subject", `Nuevo contacto web: ${subject}`);
+    formBody.set("_template", "table");
+    formBody.set("_captcha", "false");
+    formBody.set("_replyto", email);
+    formBody.set("Nombre", name);
+    formBody.set("Email", email);
+    formBody.set("Telefono", phone);
+    formBody.set("Asunto", subject);
+    formBody.set("Mensaje", message);
+    formBody.set("Recibido", submittedAt);
+    formBody.set("IP", ip || "No disponible");
+    formBody.set("Navegador", userAgent || "No disponible");
+
+    try {
+      const fsRes = await fetch(formSubmitUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formBody,
+      });
+      if (!fsRes.ok) {
+        console.error("FormSubmit error", fsRes.status);
+        return json({ ok: false, error: "send" }, 502);
+      }
+      return json({ ok: true });
+    } catch (error) {
+      console.error("FormSubmit request failed", error);
+      return json({ ok: false, error: "send" }, 502);
     }
   }
 
-  return json({ ok: true });
+  console.error("Missing RESEND_API_KEY and FORMSUBMIT_ENABLED");
+  return json({ ok: false, error: "config" }, 503);
 }
