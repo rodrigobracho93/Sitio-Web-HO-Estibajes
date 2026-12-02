@@ -156,10 +156,11 @@ document.addEventListener('DOMContentLoaded', function() {
       e.preventDefault();
       hideAlerts();
 
+      const web3Key = contactForm.getAttribute('data-web3forms-key');
       const turnstileInput = contactForm.querySelector('[name="cf-turnstile-response"]');
       const turnstileToken = turnstileInput ? turnstileInput.value : '';
 
-      if (!turnstileToken) {
+      if (!turnstileToken && !web3Key) {
         showError('Completá la verificación de seguridad e intentá de nuevo.');
         return;
       }
@@ -181,8 +182,6 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando…';
       }
-
-      const web3Key = contactForm.getAttribute('data-web3forms-key');
 
       try {
         let ok = false;
