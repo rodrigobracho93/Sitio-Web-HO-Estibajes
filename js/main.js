@@ -182,15 +182,47 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.textContent = 'Enviando…';
       }
 
-      try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json().catch(function() { return {}; });
+      const web3Key = contactForm.getAttribute('data-web3forms-key');
 
-        if (!response.ok || !result.ok) {
+      try {
+        let ok = false;
+        let errorCode = 'send';
+
+        if (web3Key) {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: web3Key,
+              subject: 'Nuevo contacto web: ' + payload.subject,
+              from_name: 'HO Estibajes - Sitio Web',
+              replyto: payload.email,
+              Nombre: payload.name,
+              Email: payload.email,
+              Telefono: payload.phone,
+              Asunto: payload.subject,
+              Mensaje: payload.message,
+              Recibido: new Date().toLocaleString('es-PY'),
+              Origen: 'hoestibajes.com/contact'
+            })
+          });
+          const result = await response.json().catch(function() { return {}; });
+          ok = response.ok && result.success === true;
+        } else {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(function() { return {}; });
+          ok = response.ok && result.ok === true;
+          if (!ok) errorCode = result.error || 'send';
+        }
+
+        if (!ok) {
           const messages = {
             name: 'Revisá el nombre ingresado.',
             email: 'Revisá el correo electrónico.',
@@ -203,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
             config: 'El formulario no está disponible en este momento. Escribinos por WhatsApp al +595 985 730222.',
             send: 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.'
           };
-          throw new Error(messages[result.error] || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
+          throw new Error(messages[errorCode] || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
         }
 
         if (successBox) {
