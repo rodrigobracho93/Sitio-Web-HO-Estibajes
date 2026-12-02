@@ -276,6 +276,44 @@ export async function onRequestPost(context) {
     return json({ ok: true });
   }
 
+  if (env.WEB3FORMS_ACCESS_KEY) {
+    let web3Res;
+    try {
+      web3Res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: env.WEB3FORMS_ACCESS_KEY,
+          subject: `Nuevo contacto web: ${subject}`,
+          from_name: "HO Estibajes - Sitio Web",
+          replyto: email,
+          Nombre: name,
+          Email: email,
+          Telefono: phone,
+          Asunto: subject,
+          Mensaje: message,
+          Recibido: submittedAt,
+          IP: ip || "No disponible",
+          Navegador: userAgent || "No disponible",
+        }),
+      });
+    } catch (error) {
+      console.error("Web3Forms request failed", error);
+      return json({ ok: false, error: "send" }, 502);
+    }
+
+    const web3Data = await web3Res.json().catch(() => ({}));
+    if (!web3Res.ok || web3Data.success !== true) {
+      console.error("Web3Forms error", web3Res.status, JSON.stringify(web3Data).slice(0, 300));
+      return json({ ok: false, error: "send" }, 502);
+    }
+
+    return json({ ok: true });
+  }
+
   if (env.FORMSUBMIT_ENABLED === "true" && to[0]) {
     const formSubmitUrl = env.FORMSUBMIT_ENDPOINT || `https://formsubmit.co/${to[0]}`;
     const formBody = new URLSearchParams();
