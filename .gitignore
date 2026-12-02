@@ -1,0 +1,13 @@
+# Archivos locales de Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+.env
+
+# Dependencias y artefactos
+node_modules/
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
