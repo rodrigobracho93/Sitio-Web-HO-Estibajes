@@ -161,7 +161,6 @@ export async function onRequestPost(context) {
   const message = clean(body.message, 5000);
   const honeypot = clean(body.company, 100);
   const privacy = body.privacy === true;
-  const turnstileToken = clean(body.turnstileToken, 4000);
   const formStartedAt = Number(body.formStartedAt || 0);
 
   if (honeypot) {
@@ -177,35 +176,8 @@ export async function onRequestPost(context) {
   if (formStartedAt && Date.now() - formStartedAt < 2000) {
     return json({ ok: false, error: "too-fast" }, 400);
   }
-  if (!turnstileToken) return json({ ok: false, error: "captcha" }, 400);
-
-  const turnstileSecret = env.TURNSTILE_SECRET_KEY;
-  if (!turnstileSecret) {
-    console.error("Missing TURNSTILE_SECRET_KEY");
-    return json({ ok: false, error: "config" }, 503);
-  }
 
   const ip = request.headers.get("CF-Connecting-IP") || "";
-  const turnstileBody = new URLSearchParams();
-  turnstileBody.set("secret", turnstileSecret);
-  turnstileBody.set("response", turnstileToken);
-  if (ip) turnstileBody.set("remoteip", ip);
-
-  let turnstile;
-  try {
-    const turnstileRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: turnstileBody,
-    });
-    turnstile = await turnstileRes.json();
-  } catch (error) {
-    console.error("Turnstile request failed", error);
-    return json({ ok: false, error: "captcha" }, 502);
-  }
-
-  if (!turnstile.success) {
-    return json({ ok: false, error: "captcha" }, 400);
-  }
 
   const to = String(env.CONTACT_TO || "ho.estibajes@gmail.com")
     .split(",")
@@ -276,77 +248,6 @@ export async function onRequestPost(context) {
     return json({ ok: true });
   }
 
-  if (env.WEB3FORMS_ACCESS_KEY) {
-    let web3Res;
-    try {
-      web3Res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: env.WEB3FORMS_ACCESS_KEY,
-          subject: `Nuevo contacto web: ${subject}`,
-          from_name: "HO Estibajes - Sitio Web",
-          replyto: email,
-          Nombre: name,
-          Email: email,
-          Telefono: phone,
-          Asunto: subject,
-          Mensaje: message,
-          Recibido: submittedAt,
-          IP: ip || "No disponible",
-          Navegador: userAgent || "No disponible",
-        }),
-      });
-    } catch (error) {
-      console.error("Web3Forms request failed", error);
-      return json({ ok: false, error: "send" }, 502);
-    }
-
-    const web3Data = await web3Res.json().catch(() => ({}));
-    if (!web3Res.ok || web3Data.success !== true) {
-      console.error("Web3Forms error", web3Res.status, JSON.stringify(web3Data).slice(0, 300));
-      return json({ ok: false, error: "send" }, 502);
-    }
-
-    return json({ ok: true });
-  }
-
-  if (env.FORMSUBMIT_ENABLED === "true" && to[0]) {
-    const formSubmitUrl = env.FORMSUBMIT_ENDPOINT || `https://formsubmit.co/${to[0]}`;
-    const formBody = new URLSearchParams();
-    formBody.set("_subject", `Nuevo contacto web: ${subject}`);
-    formBody.set("_template", "table");
-    formBody.set("_captcha", "false");
-    formBody.set("_replyto", email);
-    formBody.set("Nombre", name);
-    formBody.set("Email", email);
-    formBody.set("Telefono", phone);
-    formBody.set("Asunto", subject);
-    formBody.set("Mensaje", message);
-    formBody.set("Recibido", submittedAt);
-    formBody.set("IP", ip || "No disponible");
-    formBody.set("Navegador", userAgent || "No disponible");
-
-    try {
-      const fsRes = await fetch(formSubmitUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formBody,
-      });
-      if (!fsRes.ok) {
-        console.error("FormSubmit error", fsRes.status);
-        return json({ ok: false, error: "send" }, 502);
-      }
-      return json({ ok: true });
-    } catch (error) {
-      console.error("FormSubmit request failed", error);
-      return json({ ok: false, error: "send" }, 502);
-    }
-  }
-
-  console.error("Missing RESEND_API_KEY and FORMSUBMIT_ENABLED");
+  console.error("Missing RESEND_API_KEY");
   return json({ ok: false, error: "config" }, 503);
 }
