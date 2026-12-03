@@ -157,13 +157,6 @@ document.addEventListener('DOMContentLoaded', function() {
       hideAlerts();
 
       const web3Key = contactForm.getAttribute('data-web3forms-key');
-      const turnstileInput = contactForm.querySelector('[name="cf-turnstile-response"]');
-      const turnstileToken = turnstileInput ? turnstileInput.value : '';
-
-      if (!turnstileToken && !web3Key) {
-        showError('Completá la verificación de seguridad e intentá de nuevo.');
-        return;
-      }
 
       const payload = {
         name: document.getElementById('txtName').value.trim(),
@@ -173,8 +166,7 @@ document.addEventListener('DOMContentLoaded', function() {
         message: document.getElementById('txtMessage').value.trim(),
         company: document.getElementById('company').value,
         privacy: document.getElementById('privacy').checked,
-        formStartedAt: Number(startedAt ? startedAt.value : 0),
-        turnstileToken: turnstileToken
+        formStartedAt: Number(startedAt ? startedAt.value : 0)
       };
 
       const originalText = submitBtn ? submitBtn.textContent : '';
@@ -199,6 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
               subject: 'Nuevo contacto web: ' + payload.subject,
               from_name: 'HO Estibajes - Sitio Web',
               replyto: payload.email,
+              botcheck: document.getElementById('botcheck') ? document.getElementById('botcheck').checked : false,
               Nombre: payload.name,
               Email: payload.email,
               Telefono: payload.phone,
@@ -243,10 +236,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         contactForm.reset();
         setStartedAt();
-        if (window.turnstile) window.turnstile.reset();
       } catch (error) {
         showError(error.message || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
-        if (window.turnstile) window.turnstile.reset();
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
