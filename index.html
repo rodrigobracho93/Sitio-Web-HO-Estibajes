@@ -6,10 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="HO Estibajes y Marítimos S.R.L. ofrece servicios integrales de estibaje marítimo, camiones y logística en San Antonio, Paraguay. Más de 10 años de experiencia.">
 <link rel="icon" href="img/logoHO.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=20261203-2">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css?v=20261203-3">
 
   <link rel="canonical" href="https://hoestibajes.com/">
   <meta name="theme-color" content="#0B1F3A">
@@ -29,7 +27,7 @@
   <meta name="twitter:image" content="https://hoestibajes.com/img/og-image.jpg">
   <link rel="apple-touch-icon" href="img/logoHO(160x160).png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"HO Estibajes y Marítimos S.R.L.","url":"https://hoestibajes.com","logo":"https://hoestibajes.com/img/logo-ho.png","image":"https://hoestibajes.com/img/og-image.jpg","description":"Empresa especializada en estibaje marítimo, estibaje de camiones y logística industrial en San Antonio, Paraguay.","telephone":"+595985730222","email":"ho.estibajes@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Av. San Jorge casi Caranday","addressLocality":"San Antonio","addressCountry":"PY"},"geo":{"@type":"GeoCoordinates","latitude":-25.4262518,"longitude":-57.5528199},"sameAs":["https://www.facebook.com/profile.php?id=61587427859126","https://www.instagram.com/hoestibajes/"],"areaServed":{"@type":"Country","name":"Paraguay"}}</script>
-  <link rel="preload" as="image" href="img/slides/4.jpg" imagesrcset="img/slides/4-720.jpg 720w, img/slides/4.jpg 1440w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="img/slides/4-1200.avif" imagesrcset="img/slides/4-720.avif 720w, img/slides/4-1200.avif 1200w, img/slides/4.avif 1440w" imagesizes="100vw" type="image/avif" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -64,7 +62,11 @@
 
 <main id="main">
 <section class="hero">
-  <img class="hero-bg" src="img/slides/4.jpg" srcset="img/slides/4-720.jpg 720w, img/slides/4.jpg 1440w" sizes="100vw" alt="Operación portuaria HO Estibajes" width="1440" height="520" loading="eager" fetchpriority="high" decoding="async">
+  <picture>
+    <source type="image/avif" srcset="img/slides/4-720.avif 720w, img/slides/4-1200.avif 1200w, img/slides/4.avif 1440w" sizes="100vw">
+    <source type="image/webp" srcset="img/slides/4-720.webp 720w, img/slides/4-1200.webp 1200w, img/slides/4.webp 1440w" sizes="100vw">
+    <img class="hero-bg" src="img/slides/4.jpg" srcset="img/slides/4-720.jpg 720w, img/slides/4.jpg 1440w" sizes="100vw" alt="Operación portuaria HO Estibajes" width="1440" height="520" loading="eager" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-inner">
     <div class="animate" data-anim="fade-up">
       <span class="hero-badge">San Antonio, Paraguay</span>
@@ -102,7 +104,7 @@
     <div class="services-grid">
 
       <div class="service-card animate" data-anim="fade-up">
-        <img src="img/service4.jpg" alt="Servicios marítimos de estibaje portuario" loading="lazy" width="400" height="210">
+        <picture><source type="image/avif" srcset="img/service4.avif"><source type="image/webp" srcset="img/service4.webp"><img src="img/service4.jpg" alt="Servicios marítimos de estibaje portuario" loading="lazy" width="400" height="210"></picture>
         <div class="service-card-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M3 17h18M12 3v8m-6 2l6-8 6 8"/><rect x="2" y="17" width="20" height="4" rx="1"/></svg>
@@ -119,7 +121,7 @@
       </div>
 
       <div class="service-card animate" data-anim="fade-up">
-        <img src="img/service5.jpg" alt="Estibaje de camiones a tolva" loading="lazy" width="400" height="210">
+        <picture><source type="image/avif" srcset="img/service5.avif"><source type="image/webp" srcset="img/service5.webp"><img src="img/service5.jpg" alt="Estibaje de camiones a tolva" loading="lazy" width="400" height="210"></picture>
         <div class="service-card-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><rect x="1" y="8" width="15" height="13" rx="1"/><path d="M16 11h4l3 3v5h-7V11z"/><circle cx="5.5" cy="21" r="1.5"/><circle cx="18.5" cy="21" r="1.5"/></svg>
@@ -136,7 +138,7 @@
       </div>
 
       <div class="service-card animate" data-anim="fade-up">
-        <img src="img/service6.jpg" alt="Servicios generales de limpieza y mantenimiento industrial" loading="lazy" width="400" height="210">
+        <picture><source type="image/avif" srcset="img/service6.avif"><source type="image/webp" srcset="img/service6.webp"><img src="img/service6.jpg" alt="Servicios generales de limpieza y mantenimiento industrial" loading="lazy" width="400" height="210"></picture>
         <div class="service-card-body">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -159,7 +161,7 @@
 <section class="about-strip">
   <div class="about-inner">
     <div class="about-img-wrap animate" data-anim="slide-left">
-      <img src="img/people1.jpg" alt="Equipo de trabajo de HO Estibajes" loading="lazy" width="320" height="360">
+      <picture><source type="image/avif" srcset="img/people1.avif"><source type="image/webp" srcset="img/people1.webp"><img src="img/people1.jpg" alt="Equipo de trabajo de HO Estibajes" loading="lazy" width="320" height="360"></picture>
       <div class="about-badge-overlay">
         <strong>10+</strong>
         <span>Años en el<br>sector</span>
@@ -338,6 +340,6 @@
   <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="js/main.js?v=20261203-2"></script>
+<script src="js/main.js?v=20261203-3"></script>
 </body>
 </html>
