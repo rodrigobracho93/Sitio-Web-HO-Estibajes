@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/main.css?v=20261203-2">
 
   <link rel="canonical" href="https://hoestibajes.com/contact">
   <meta name="theme-color" content="#0B1F3A">
@@ -120,6 +120,14 @@
               <textarea id="txtMessage" name="message" class="form-control" placeholder="Escriba aquí los detalles de la carga, volumen u operaciones solicitadas..." minlength="10" maxlength="5000" required></textarea>
             </div>
 
+            <div class="form-group">
+              <label for="txtCaptcha">Verificación anti-spam *</label>
+              <div class="captcha-wrapper">
+                <div id="captchaQuestion" class="captcha-box" aria-live="polite">4 + 3 =</div>
+                <input type="text" id="txtCaptcha" name="captcha" class="form-control" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Respuesta" required>
+              </div>
+            </div>
+
             <div class="form-group checkbox-group">
               <input type="checkbox" id="privacy" name="privacy" required>
               <label for="privacy">Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y el tratamiento de mis datos para responder esta consulta. *</label>
@@ -219,6 +227,6 @@
   <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="js/main.js?v=20261203-1"></script>
+<script src="js/main.js?v=20261203-2"></script>
 </body>
 </html>

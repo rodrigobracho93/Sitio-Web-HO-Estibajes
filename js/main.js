@@ -152,9 +152,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setStartedAt();
 
+    let captchaTotal = 0;
+    const captchaQuestion = document.getElementById('captchaQuestion');
+    const captchaInput = document.getElementById('txtCaptcha');
+
+    function generateCaptcha() {
+      const n1 = Math.floor(Math.random() * 8) + 1;
+      const n2 = Math.floor(Math.random() * 8) + 1;
+      captchaTotal = n1 + n2;
+      if (captchaQuestion) captchaQuestion.textContent = n1 + ' + ' + n2 + ' =';
+      if (captchaInput) captchaInput.value = '';
+    }
+
+    generateCaptcha();
+
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
       hideAlerts();
+
+      if (captchaInput) {
+        const captchaValue = Number(captchaInput.value.trim());
+        if (!Number.isFinite(captchaValue) || captchaValue !== captchaTotal) {
+          showError('La verificación anti-spam es incorrecta. Resolvé la suma e intentá de nuevo.');
+          generateCaptcha();
+          captchaInput.focus();
+          return;
+        }
+      }
 
       const web3Key = contactForm.getAttribute('data-web3forms-key');
 
@@ -236,6 +260,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         contactForm.reset();
         setStartedAt();
+        generateCaptcha();
       } catch (error) {
         showError(error.message || 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp al +595 985 730222.');
       } finally {
