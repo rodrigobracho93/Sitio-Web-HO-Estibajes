@@ -90,6 +90,11 @@ nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-fi
 .nav-mobile a{display:block;padding:0.65rem 0.85rem;color:rgba(255,255,255,0.85);font-size:0.95rem;font-weight:500;border-radius:var(--radius);transition:var(--transition)}
 .nav-mobile a:hover,.nav-mobile a.active{background:rgba(46,109,164,0.3);color:var(--white)}
 .nav-mobile.open{display:flex;animation:fadeIn 0.2s ease}
+.nav-links .nav-cta{background:var(--amber);color:var(--navy);font-weight:700;padding:0.45rem 0.95rem;margin-left:0.35rem}
+.nav-links .nav-cta::after{display:none}
+.nav-links .nav-cta:hover{background:var(--amber-dark);color:var(--navy);transform:translateY(-1px)}
+.nav-mobile .nav-cta-mobile{margin-top:0.35rem;background:var(--amber);border:1px solid var(--amber);color:var(--navy);font-weight:700;text-align:center}
+.nav-mobile .nav-cta-mobile:hover{background:var(--amber-dark);border-color:var(--amber-dark);color:var(--navy)}
 
 /* --- HERO (index) --- */
 .hero{background:var(--navy);position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center}
@@ -374,7 +379,7 @@ textarea.form-control{resize:vertical;min-height:85px}
   .info-triple-grid{grid-template-columns:1fr;gap:2.5rem}
   .footer-inner{grid-template-columns:1fr 1fr}
 }
-@media(max-width:820px){
+@media(max-width:980px){
   .nav-links{display:none}
   .nav-toggle{display:block}
 }
