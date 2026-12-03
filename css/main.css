@@ -38,7 +38,7 @@ ul{list-style:none}
   --off-white:#F5F3EE;
   --gray-100:#ECEAE5;
   --gray-300:#B8B5AE;
-  --gray-500:#7A7770;
+  --gray-500:#6E6A63;
   --gray-800:#2C2A27;
   --white:#FFFFFF;
   --font-display:'Barlow Condensed',sans-serif;
@@ -56,6 +56,7 @@ ul{list-style:none}
 /* --- ANIMATIONS --- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes heroFade{from{opacity:0}to{opacity:0.25}}
 @keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slideRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
@@ -94,7 +95,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-fi
 .hero{background:var(--navy);position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,31,58,0.97) 40%,rgba(46,109,164,0.5) 100%);z-index:1}
 .hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");z-index:1;pointer-events:none;opacity:0.5}
-.hero-bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0.25;animation:fadeIn 1.2s ease}
+.hero-bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0.25;animation:heroFade 1.2s ease}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:4.5rem 1.5rem 4rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
 .hero-badge{display:inline-block;background:rgba(232,160,32,0.15);color:var(--amber);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.85rem;border-radius:20px;border:1px solid rgba(232,160,32,0.3);margin-bottom:1rem;backdrop-filter:blur(4px)}
 .hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4rem);font-weight:700;color:var(--white);line-height:1.05;margin-bottom:1.25rem;letter-spacing:0.01em}
@@ -227,7 +228,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;back
 .footer-col ul a{font-size:0.875rem;color:rgba(255,255,255,0.55);transition:var(--transition);display:inline-block}
 .footer-col ul a:hover{color:var(--white);transform:translateX(3px)}
 .footer-bottom{max-width:1100px;margin:0 auto;padding:1.25rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
-.footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.35)}
+.footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.55)}
 
 /* --- FLOATING WHATSAPP --- */
 .whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:999;width:56px;height:56px;background:linear-gradient(135deg,#25D366,#128C7E);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:var(--transition);animation:float 3s ease-in-out infinite;cursor:pointer}
@@ -366,6 +367,9 @@ textarea.form-control{resize:vertical;min-height:85px}
 .map-holder iframe{width:100%;height:320px;border:0;display:block}
 
 /* --- RESPONSIVE --- */
+@media(max-width:1024px),(pointer:coarse){
+  .form-control{font-size:1rem}
+}
 @media(max-width:960px){
   .info-triple-grid{grid-template-columns:1fr;gap:2.5rem}
   .footer-inner{grid-template-columns:1fr 1fr}
@@ -413,4 +417,11 @@ textarea.form-control{resize:vertical;min-height:85px}
 }
 @media(min-width:1280px){
   .nav-inner,.hero-inner,.inner-hero-inner,.section-inner,.about-inner,.contact-inner,.footer-inner,.footer-bottom{max-width:1200px}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  .animate{opacity:1 !important;animation:none !important}
+  .whatsapp-float{animation:none}
 }
