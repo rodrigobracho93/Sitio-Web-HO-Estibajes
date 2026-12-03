@@ -86,10 +86,11 @@ nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-fi
 .nav-links a:hover,.nav-links a.active{background:rgba(46,109,164,0.25);color:var(--white)}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.25rem;color:var(--white)}
 .nav-toggle svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.nav-mobile{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(18,40,71,0.98);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:1rem 1.5rem;list-style:none;gap:0.25rem;flex-direction:column;border-bottom:2px solid rgba(46,109,164,0.3)}
+.nav-mobile{display:none;position:absolute;top:64px;left:0;right:0;background:var(--navy-mid);z-index:101;box-shadow:0 14px 30px rgba(0,0,0,0.35);padding:1rem 1.5rem;list-style:none;gap:0.25rem;flex-direction:column;border-bottom:2px solid rgba(46,109,164,0.3)}
 .nav-mobile a{display:block;padding:0.65rem 0.85rem;color:rgba(255,255,255,0.85);font-size:0.95rem;font-weight:500;border-radius:var(--radius);transition:var(--transition)}
 .nav-mobile a:hover,.nav-mobile a.active{background:rgba(46,109,164,0.3);color:var(--white)}
-.nav-mobile.open{display:flex;animation:fadeIn 0.2s ease}
+.nav-mobile.open{display:flex;animation:navDrop 0.18s ease}
+@keyframes navDrop{from{transform:translateY(-6px)}to{transform:translateY(0)}}
 .nav-links .nav-cta{background:var(--amber);color:var(--navy);font-weight:700;padding:0.45rem 0.95rem;margin-left:0.35rem}
 .nav-links .nav-cta::after{display:none}
 .nav-links .nav-cta:hover{background:var(--amber-dark);color:var(--navy);transform:translateY(-1px)}
