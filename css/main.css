@@ -217,6 +217,15 @@ nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-fi
 .contact-detail-item:hover{transform:translateX(-3px)}
 .contact-detail-item svg{width:18px;height:18px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0}
 
+/* --- COMPARTIR POR WHATSAPP --- */
+.share-strip{background:var(--off-white);border-top:1px solid var(--gray-100);padding:1.1rem 1.5rem}
+.share-strip-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.share-strip p{font-size:0.9rem;color:var(--gray-800);line-height:1.45}
+.share-strip p strong{color:var(--navy);font-weight:600}
+.share-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background:linear-gradient(135deg,#0E7A6C,#075E54);color:var(--white);font-size:0.85rem;font-weight:600;padding:0.55rem 1rem;border-radius:var(--radius);box-shadow:0 2px 10px rgba(7,94,84,0.25);transition:var(--transition);white-space:nowrap}
+.share-whatsapp:hover{transform:translateY(-2px);box-shadow:0 4px 18px rgba(7,94,84,0.35);color:var(--white)}
+.share-whatsapp svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
 /* --- FOOTER --- */
 footer{background:var(--navy);padding:3.5rem 1.5rem 0;position:relative}
 footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--steel),var(--amber),var(--steel))}
@@ -380,6 +389,11 @@ textarea.form-control{resize:vertical;min-height:85px}
   .info-triple-grid{grid-template-columns:1fr;gap:2.5rem}
   .footer-inner{grid-template-columns:1fr 1fr}
 }
+@media(max-width:640px){
+  .share-strip{padding:1rem 1.25rem}
+  .share-strip-inner{justify-content:center;text-align:center}
+  .share-whatsapp{width:100%}
+}
 @media(max-width:980px){
   .nav-links{display:none}
   .nav-toggle{display:block}
@@ -422,7 +436,7 @@ textarea.form-control{resize:vertical;min-height:85px}
   .why-grid{grid-template-columns:1fr}
 }
 @media(min-width:1280px){
-  .nav-inner,.hero-inner,.inner-hero-inner,.section-inner,.about-inner,.contact-inner,.footer-inner,.footer-bottom{max-width:1200px}
+  .nav-inner,.hero-inner,.inner-hero-inner,.section-inner,.about-inner,.contact-inner,.share-strip-inner,.footer-inner,.footer-bottom{max-width:1200px}
 }
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
