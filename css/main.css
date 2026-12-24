@@ -181,14 +181,18 @@ nav{position:sticky;top:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-fi
 
 /* --- WHY US --- */
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem}
-.why-card{padding:1.75rem 1.5rem;border-radius:var(--radius-lg);border:1px solid var(--gray-100);background:var(--white);display:flex;flex-direction:column;gap:0.75rem;transition:var(--transition);position:relative;overflow:hidden}
-.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--steel),var(--amber));transform:scaleX(0);transform-origin:left;transition:var(--transition)}
-.why-card:hover::before{transform:scaleX(1)}
-.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(46,109,164,0.15)}
-.why-num{font-family:var(--font-display);font-size:3.5rem;font-weight:700;color:rgba(46,109,164,0.08);line-height:1;margin-bottom:-0.75rem;transition:var(--transition)}
-.why-card:hover .why-num{color:rgba(46,109,164,0.15)}
-.why-card h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--navy)}
-.why-card p{font-size:0.875rem;color:var(--gray-500);line-height:1.6}
+.why-card{padding:1.75rem 1.5rem;border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,0.12);background:var(--navy);color:var(--white);display:flex;flex-direction:column;gap:0.75rem;transition:var(--transition);position:relative;overflow:hidden}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,31,58,0.22)}
+.why-num{font-family:var(--font-display);font-size:3.25rem;font-weight:700;color:var(--amber);line-height:1;margin-bottom:-0.6rem}
+.why-card h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--white)}
+.why-card p{font-size:0.875rem;color:#D8E0E8;line-height:1.6}
+.why-card:nth-child(2){background:var(--steel);border-color:rgba(255,255,255,0.16)}
+.why-card:nth-child(2) .why-num{color:var(--white)}
+.why-card:nth-child(2) p{color:#EAF2FA}
+.why-card:nth-child(3){background:var(--amber);border-color:var(--amber-dark)}
+.why-card:nth-child(3) .why-num,.why-card:nth-child(3) h3,.why-card:nth-child(3) p{color:var(--navy)}
+.why-card:nth-child(4){background:var(--steel-light);border-color:rgba(11,31,58,0.18)}
+.why-card:nth-child(4) .why-num,.why-card:nth-child(4) h3,.why-card:nth-child(4) p{color:#091A31}
 
 /* --- TESTIMONIALS --- */
 .testimonials{background:var(--off-white);padding:5rem 1.5rem;position:relative}
